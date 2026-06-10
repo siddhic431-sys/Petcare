@@ -1,11 +1,20 @@
 /* Import premium outfit font */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
-/* Global Font Overrides */
+/* Global Font & Aurora Background Overrides */
 html, body, [class*="css"], .stApp {
     font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: #0f172a !important; /* Deep Slate Background */
+    background: radial-gradient(circle at 15% 15%, rgba(249, 115, 22, 0.07) 0%, transparent 35%),
+                radial-gradient(circle at 85% 85%, rgba(236, 72, 153, 0.07) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(20, 184, 166, 0.05) 0%, transparent 50%),
+                #090d16 !important; /* Premium Obsidian base */
     color: #e2e8f0 !important;
+}
+
+/* Sidebar Custom Styling */
+[data-testid="stSidebar"] {
+    background-color: #060910 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.04) !important;
 }
 
 /* Hide Streamlit Footer and unwanted Header elements for premium standalone look */
@@ -31,69 +40,89 @@ header[data-testid="stHeader"] div[data-testid="stMainMenu"] {
     background: linear-gradient(135deg, #fb923c 0%, #db2777 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    font-weight: 700;
-    font-size: 2.5rem;
+    font-weight: 800;
+    font-size: 2.8rem;
     margin-bottom: 0.5rem;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
 }
 
 .gradient-title-teal {
     background: linear-gradient(135deg, #2dd4bf 0%, #0d9488 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    font-weight: 700;
-    font-size: 2.2rem;
+    font-weight: 800;
+    font-size: 2.4rem;
     margin-bottom: 0.5rem;
 }
 
 /* Glassmorphism Card Style */
 .glass-card {
-    background: rgba(30, 41, 59, 0.7) !important;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: rgba(17, 24, 39, 0.45) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
     border-radius: 16px !important;
     padding: 24px;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2) !important;
     margin-bottom: 20px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(251, 146, 60, 0.4) !important; /* Glow orange on hover */
-    box-shadow: 0 12px 40px 0 rgba(251, 146, 60, 0.15) !important;
+    transform: translateY(-5px);
+    border-color: rgba(251, 146, 60, 0.3) !important; /* Glow orange on hover */
+    box-shadow: 0 20px 40px -15px rgba(251, 146, 60, 0.12) !important;
 }
 
 .glass-card-teal:hover {
-    transform: translateY(-4px);
-    border-color: rgba(45, 212, 191, 0.4) !important; /* Glow teal on hover */
-    box-shadow: 0 12px 40px 0 rgba(45, 212, 191, 0.15) !important;
+    transform: translateY(-5px);
+    border-color: rgba(45, 212, 191, 0.3) !important; /* Glow teal on hover */
+    box-shadow: 0 20px 40px -15px rgba(45, 212, 191, 0.12) !important;
 }
 
 /* Metric Stats Card */
 .metric-card {
     text-align: center;
-    border-left: 4px solid #f97316;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 20px !important;
+    padding: 28px 20px !important;
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.2) 0%, rgba(15, 23, 42, 0.55) 100%) !important;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
 }
 
-.metric-card-teal {
-    text-align: center;
-    border-left: 4px solid #14b8a6;
+.metric-card-total:hover {
+    transform: translateY(-5px);
+    border-color: rgba(249, 115, 22, 0.35) !important;
+    box-shadow: 0 15px 30px rgba(249, 115, 22, 0.1) !important;
+}
+
+.metric-card-overdue:hover {
+    transform: translateY(-5px);
+    border-color: rgba(239, 68, 68, 0.35) !important;
+    box-shadow: 0 15px 30px rgba(239, 68, 68, 0.1) !important;
+}
+
+.metric-card-due:hover {
+    transform: translateY(-5px);
+    border-color: rgba(245, 158, 11, 0.35) !important;
+    box-shadow: 0 15px 30px rgba(245, 158, 11, 0.1) !important;
 }
 
 .metric-value {
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: 2.6rem;
+    font-weight: 800;
     color: #ffffff;
-    margin: 5px 0;
+    margin: 0 0 4px 0;
+    line-height: 1;
 }
 
 .metric-label {
-    font-size: 0.875rem;
+    font-size: 0.75rem;
     color: #94a3b8;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
+    font-weight: 600;
 }
 
 /* Vaccine Status Badges */

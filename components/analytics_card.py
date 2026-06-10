@@ -42,7 +42,7 @@ def render_analytics_dashboard():
         
         # Style chart for dark mode
         fig_species.update_layout(
-            paper_bgcolor='rgba(30, 41, 59, 0.5)',
+            paper_bgcolor='rgba(0,0,0,0)',
             plot_bgcolor='rgba(0,0,0,0)',
             font_color='#e2e8f0',
             title_font_family='Outfit',
@@ -69,7 +69,7 @@ def render_analytics_dashboard():
             )
             
             fig_vac.update_layout(
-                paper_bgcolor='rgba(30, 41, 59, 0.5)',
+                paper_bgcolor='rgba(0,0,0,0)',
                 plot_bgcolor='rgba(0,0,0,0)',
                 font_color='#e2e8f0',
                 title_font_family='Outfit',
@@ -100,7 +100,7 @@ def render_analytics_dashboard():
     
     fig_scatter.update_traces(marker=dict(size=12, line=dict(width=1, color='white')), textposition='top center')
     fig_scatter.update_layout(
-        paper_bgcolor='rgba(30, 41, 59, 0.5)',
+        paper_bgcolor='rgba(0,0,0,0)',
         plot_bgcolor='rgba(0,0,0,0)',
         font_color='#e2e8f0',
         title_font_family='Outfit',

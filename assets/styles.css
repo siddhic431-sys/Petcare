@@ -12,6 +12,9 @@ html, body, [class*="css"], .stApp {
 }
 
 /* Sidebar Custom Styling */
+section[data-testid="stSidebar"], 
+section[data-testid="stSidebar"] > div, 
+div[data-testid="stSidebarContent"],
 [data-testid="stSidebar"] {
     background-color: #060910 !important;
     border-right: 1px solid rgba(255, 255, 255, 0.04) !important;
@@ -245,4 +248,65 @@ header[data-testid="stHeader"] div[data-testid="stMainMenu"] {
 
 .clean-list li:last-child {
     border-bottom: none;
+}
+
+/* Sidebar Nav Item Styling & Text Visibility */
+[data-testid="stSidebar"] * {
+    color: #e2e8f0 !important;
+}
+
+[data-testid="stSidebarNav"] a {
+    border-radius: 8px !important;
+    margin: 2px 0 !important;
+    transition: all 0.3s ease !important;
+}
+
+[data-testid="stSidebarNav"] a:hover {
+    background-color: rgba(251, 146, 60, 0.1) !important;
+}
+
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+    background: linear-gradient(135deg, rgba(251, 146, 60, 0.15) 0%, rgba(219, 39, 119, 0.15) 100%) !important;
+    border-left: 3px solid #fb923c !important;
+}
+
+[data-testid="stSidebarNav"] a[aria-current="page"] span {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+/* Force all headers to be crisp white */
+h1, h2, h3, h4, h5, h6 {
+    color: #ffffff !important;
+}
+
+/* Force widget labels to be light cool grey */
+[data-testid="stWidgetLabel"] p, label, .stWidgetLabel {
+    color: #94a3b8 !important;
+    font-weight: 500 !important;
+}
+
+/* Style Streamlit Alerts (st.info, st.success, etc.) */
+[data-testid="stAlert"] {
+    background: rgba(17, 24, 39, 0.45) !important;
+    backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 12px !important;
+}
+
+[data-testid="stAlert"] * {
+    color: #e2e8f0 !important;
+}
+
+/* Style Form Controls to match Dark Theme */
+.stTextInput input, .stSelectbox div[data-baseweb="select"], .stNumberInput input, .stTextArea textarea {
+    background-color: rgba(15, 23, 42, 0.6) !important;
+    color: #e2e8f0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 10px !important;
+}
+
+.stTextInput input:focus, .stSelectbox div[data-baseweb="select"]:focus-within, .stNumberInput input:focus, .stTextArea textarea:focus {
+    border-color: #fb923c !important;
+    box-shadow: 0 0 0 1px #fb923c !important;
 }

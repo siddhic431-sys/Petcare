@@ -1,9 +1,10 @@
 import google.generativeai as genai
 import json
 import time
+from config import GEMINI_API_KEY, GEMINI_USE_SIMULATION
 from services.database_service import add_recommendation, get_recommendations_for_pet
 
-def get_recommendations(pet, api_key=None, use_simulation=True):
+def get_recommendations(pet, api_key=None, use_simulation=None):
     """
     Generates care recommendations for a pet.
     Checks cache in the database first. If empty, queries Gemini API or runs simulation,
@@ -27,6 +28,10 @@ def get_recommendations(pet, api_key=None, use_simulation=True):
         # If we have all four core sections, return them
         if all(k in result for k in ['nutrition', 'exercise', 'grooming', 'precautions']):
             return result
+
+    api_key = api_key or GEMINI_API_KEY
+    if use_simulation is None:
+        use_simulation = GEMINI_USE_SIMULATION or not bool(api_key)
 
     # 2. Generate new recommendations
     nutrition_content = ""

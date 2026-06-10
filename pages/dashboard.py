@@ -60,11 +60,7 @@ if pets:
         with col_btn:
             if st.button(f"✨ Generate AI Care Plan for {selected_pet['name']}", use_container_width=True):
                 with st.spinner("Analyzing breed characteristics and generating guidelines..."):
-                    get_recommendations(
-                        selected_pet, 
-                        api_key=st.session_state.get('gemini_api_key'), 
-                        use_simulation=st.session_state.get('use_simulation', True)
-                    )
+                    get_recommendations(selected_pet)
                 st.success("AI Care Plan generated!")
                 st.rerun()
     else:
@@ -109,11 +105,7 @@ if pets:
                 conn.close()
                 
                 with st.spinner("Re-generating plan..."):
-                    get_recommendations(
-                        selected_pet,
-                        api_key=st.session_state.get('gemini_api_key'),
-                        use_simulation=st.session_state.get('use_simulation', True)
-                    )
+                    get_recommendations(selected_pet)
                 st.success("Plan updated!")
                 st.rerun()
 else:

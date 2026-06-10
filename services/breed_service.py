@@ -3,6 +3,7 @@ from PIL import Image
 import json
 import random
 import time
+from config import GEMINI_API_KEY, GEMINI_USE_SIMULATION
 
 # Pre-defined mock database of breeds for simulation/fallback mode
 MOCK_BREED_DATA = {
@@ -68,12 +69,16 @@ MOCK_BREED_DATA = {
     }
 }
 
-def identify_breed(image, api_key=None, use_simulation=True, filename=""):
+def identify_breed(image, api_key=None, use_simulation=None, filename=""):
     """
     Identifies the pet breed from an image.
     Uses Gemini Vision API if a key is provided and simulation is disabled,
     otherwise falls back to rule-based mock classification.
     """
+    api_key = api_key or GEMINI_API_KEY
+    if use_simulation is None:
+        use_simulation = GEMINI_USE_SIMULATION or not bool(api_key)
+
     if not use_simulation and api_key:
         try:
             genai.configure(api_key=api_key)

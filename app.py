@@ -50,10 +50,10 @@ symptom_checker_page = st.Page(
 if 'active_tab' in st.session_state:
     tab_map = {
         "Dashboard": dashboard_page,
-        "Breed ID": breed_identifier_page,
-        "Profiles": pet_profile_page,
-        "Vaccines": vaccination_tracker_page,
-        "Symptoms": symptom_checker_page
+        "Breed Identifier": breed_identifier_page,
+        "Pet Profiles": pet_profile_page,
+        "Vaccination Tracker": vaccination_tracker_page,
+        "Symptom Checker": symptom_checker_page
     }
     target = tab_map.get(st.session_state['active_tab'])
     if target:
@@ -66,7 +66,7 @@ if 'active_tab' in st.session_state:
 # Set up default navigation layout
 pg = st.navigation({
     "Health Dashboard": [dashboard_page, pet_profile_page],
-    "AI Assitant": [breed_identifier_page, symptom_checker_page],
+    "AI Assistant": [breed_identifier_page, symptom_checker_page],
     "Information": [vaccination_tracker_page]
 })
 

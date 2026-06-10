@@ -96,9 +96,7 @@ with col_results:
                 age=inputs['age'],
                 symptoms_list=inputs['symptoms'],
                 severity_score=inputs['severity'],
-                duration_days=inputs['duration'],
-                api_key=st.session_state.get('gemini_api_key'),
-                use_simulation=st.session_state.get('use_simulation', True)
+                duration_days=inputs['duration']
             )
             
         # Store report to state to persist

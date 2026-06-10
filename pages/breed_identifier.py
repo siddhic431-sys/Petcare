@@ -66,11 +66,7 @@ with col_result:
         log_placeholder.empty()
         
         # Run classification
-        api_key = st.session_state.get('gemini_api_key')
-        use_sim = st.session_state.get('use_simulation', True)
-        
-        # Identify
-        result = identify_breed(image, api_key=api_key, use_simulation=use_sim, filename=filename)
+        result = identify_breed(image, filename=filename)
         
         # Clear analysis trigger
         st.session_state['run_analysis'] = False

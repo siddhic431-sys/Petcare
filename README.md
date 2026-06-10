@@ -12,7 +12,7 @@ PetCare Assistant is an AI-powered, visually stunning wellness ecosystem for mod
 3. **🏥 AI-Powered Symptom Checker**: Input active symptoms, duration, and severity scores to classify urgency (Low, Medium, or Critical/Emergency) alongside potential causes and immediate action plans.
 4. **💉 Vaccination Tracker & Timeline**: Add custom vaccine logs or utilize the automated checklist scheduler based on pet species. Track pending vs. completed statuses.
 5. **✨ Personalized Care Plans**: View custom daily calorie recommendations, nutrition plans, grooming schedules, and precautions.
-6. **⚙️ Hybrid API Setup**: Toggle between *Simulation/Demo Mode* (completely offline, using rule-based estimators) and *Live Mode* (integrates directly with Google Gemini API using your personal API key).
+5. **⚙️ Hybrid API Setup**: The app runs in offline simulation mode by default. Set `GEMINI_API_KEY` in your environment to enable live Google Gemini AI for recommendations and diagnoses.
 
 ---
 
@@ -85,9 +85,9 @@ streamlit run app.py
 
 ### 3. Setup Gemini API (Optional)
 By default, the application runs in **Simulation Mode** using offline database presets. To enable live AI-generated results:
-- Open the application in your browser.
-- Uncheck the **Simulation / Demo Mode** box in the left sidebar.
-- Enter your **Google Gemini API Key** in the text field.
+- Copy `.env.example` to `.env`
+- Set `GEMINI_API_KEY` in the new `.env` file
+- Restart the Streamlit app
 
 ---
 

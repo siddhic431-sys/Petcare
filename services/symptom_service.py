@@ -1,13 +1,18 @@
 import google.generativeai as genai
 import json
 import time
+from config import GEMINI_API_KEY, GEMINI_USE_SIMULATION
 
-def check_symptoms(species, breed, age, symptoms_list, severity_score, duration_days, api_key=None, use_simulation=True):
+def check_symptoms(species, breed, age, symptoms_list, severity_score, duration_days, api_key=None, use_simulation=None):
     """
     Evaluates pet symptoms.
     Uses Gemini API if a key is provided and simulation is disabled,
     otherwise falls back to rule-based classification.
     """
+    api_key = api_key or GEMINI_API_KEY
+    if use_simulation is None:
+        use_simulation = GEMINI_USE_SIMULATION or not bool(api_key)
+
     symptoms_text = ", ".join(symptoms_list)
     
     if not use_simulation and api_key:

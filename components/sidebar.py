@@ -3,6 +3,7 @@ import os
 from PIL import Image
 from services.database_service import get_all_pets, get_all_upcoming_vaccinations
 from services.vaccination_service import calculate_days_until_due
+from config import GEMINI_API_KEY, GEMINI_USE_SIMULATION
 
 def render_sidebar():
     """Renders the common sidebar with branding, quick stats, and helpful tips."""
@@ -24,10 +25,31 @@ def render_sidebar():
     st.sidebar.markdown("<p style='color: #94a3b8; margin-top: -10px; margin-bottom: 18px;'>Smart care routines, vaccine reminders, and breed insights in one place.</p>", unsafe_allow_html=True)
     st.sidebar.markdown("---")
 
-    if 'use_simulation' not in st.session_state:
-        st.session_state['use_simulation'] = True
-    if 'gemini_api_key' not in st.session_state:
-        st.session_state['gemini_api_key'] = os.environ.get("GEMINI_API_KEY", "")
+    mode_label = "Live AI Enabled" if GEMINI_API_KEY and not GEMINI_USE_SIMULATION else "Simulation Mode"
+    mode_description = "Live care generation is active." if GEMINI_API_KEY and not GEMINI_USE_SIMULATION else "Offline simulation is active. Set GEMINI_API_KEY to enable live AI."
+
+    st.sidebar.markdown(f"""
+        <div class="glass-card" style="padding: 14px 16px; margin-bottom: 18px;">
+            <strong style="display:block; margin-bottom: 6px; color: #ffffff;">AI Mode</strong>
+            <span style="color: #cbd5e1; font-size: 0.95rem;">{mode_label}</span><br />
+            <span style="color: #94a3b8; font-size: 0.9rem;">{mode_description}</span>
+        </div>
+    """, unsafe_allow_html=True)
+
+    st.sidebar.subheader("🚀 Quick Navigation")
+    nav_items = [
+        ("Dashboard", "Dashboard"),
+        ("Pet Profiles", "Pet Profiles"),
+        ("Breed Identifier", "Breed Identifier"),
+        ("Symptom Checker", "Symptom Checker"),
+        ("Vaccination Tracker", "Vaccination Tracker")
+    ]
+    for label, page_key in nav_items:
+        if st.sidebar.button(label, key=f"nav_{page_key}"):
+            st.session_state["active_tab"] = page_key
+            st.experimental_rerun()
+
+    st.sidebar.markdown("---")
 
     st.sidebar.subheader("📊 Quick Stats")
 

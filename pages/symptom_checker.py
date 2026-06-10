@@ -6,7 +6,7 @@ from services.symptom_service import check_symptoms
 from services.database_service import get_all_pets
 
 # Set page config
-st.set_page_config(page_title="PetCare Assistant - Symptom Checker", page_icon="🏥", layout="wide")
+st.set_page_config(page_title="PetCare Assistant - Symptom Checker", page_icon="🏥", layout="wide", initial_sidebar_state="expanded")
 
 # Inject Custom CSS
 css_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'styles.css')

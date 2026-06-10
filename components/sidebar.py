@@ -25,38 +25,11 @@ def render_sidebar():
     st.sidebar.markdown("*Your AI-Powered Pet Care Companion*")
     st.sidebar.markdown("---")
 
-    # API Configuration Section
-    st.sidebar.subheader("⚙️ Settings")
-    
-    # Initialize session state variables if not exist
+    # Initialize session state variables silently if not exist
     if 'use_simulation' not in st.session_state:
         st.session_state['use_simulation'] = True
     if 'gemini_api_key' not in st.session_state:
-        st.session_state['gemini_api_key'] = ""
-        
-    use_sim = st.sidebar.checkbox(
-        "Simulation / Demo Mode", 
-        value=st.session_state['use_simulation'],
-        help="Runs AI features using offline smart simulations without requiring an API key."
-    )
-    st.session_state['use_simulation'] = use_sim
-    
-    # API key field (disabled when simulation is checked)
-    api_key_help = "Required for live Google Gemini API analyses."
-    api_key = st.sidebar.text_input(
-        "Google Gemini API Key",
-        value=st.session_state['gemini_api_key'],
-        type="password",
-        disabled=use_sim,
-        placeholder="AI key starts with AIzaSy..." if use_sim else "Enter Gemini Key",
-        help=api_key_help
-    )
-    st.session_state['gemini_api_key'] = api_key
-    
-    if not use_sim and not api_key:
-        st.sidebar.warning("⚠️ Enter Gemini API Key or enable Simulation Mode.")
-        
-    st.sidebar.markdown("---")
+        st.session_state['gemini_api_key'] = os.environ.get("GEMINI_API_KEY", "")
     
     # Quick Stats Section
     st.sidebar.subheader("📊 Quick Stats")

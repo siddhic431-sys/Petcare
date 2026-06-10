@@ -8,7 +8,7 @@ from services.database_service import get_all_pets, get_recommendations_for_pet
 from services.ai_recommendation_service import get_recommendations
 
 # Set page layout first
-st.set_page_config(page_title="PetCare Assistant - Dashboard", page_icon="🐾", layout="wide")
+st.set_page_config(page_title="PetCare Assistant - Dashboard", page_icon="🐾", layout="wide", initial_sidebar_state="expanded")
 
 # Inject Custom CSS
 css_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'styles.css')

@@ -8,10 +8,22 @@ html, body, [class*="css"], .stApp {
     color: #e2e8f0 !important;
 }
 
-/* Hide Streamlit Header and Footer for premium standalone look */
-header, footer {
+/* Hide Streamlit Footer and unwanted Header elements for premium standalone look */
+footer {
     visibility: hidden;
     height: 0px !important;
+}
+
+header[data-testid="stHeader"] {
+    background: transparent !important;
+}
+
+header[data-testid="stHeader"] div[data-testid="stAppDeployButton"] {
+    display: none !important;
+}
+
+header[data-testid="stHeader"] div[data-testid="stMainMenu"] {
+    display: none !important;
 }
 
 /* Gradient Headings */

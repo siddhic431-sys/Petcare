@@ -9,7 +9,7 @@ from services.database_service import add_pet
 from services.vaccination_service import schedule_default_vaccines
 
 # Set page config
-st.set_page_config(page_title="PetCare Assistant - Breed Identifier", page_icon="🔍", layout="wide")
+st.set_page_config(page_title="PetCare Assistant - Breed Identifier", page_icon="🔍", layout="wide", initial_sidebar_state="expanded")
 
 # Inject Custom CSS
 css_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'styles.css')

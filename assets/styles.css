@@ -280,10 +280,36 @@ h1, h2, h3, h4, h5, h6 {
     color: #ffffff !important;
 }
 
+/* Force all description texts, markdown, lists, and paragraphs to be readable */
+.stMarkdown p, 
+.stMarkdown span, 
+.stMarkdown li, 
+p, 
+span, 
+li,
+.small-gray-text {
+    color: #e2e8f0 !important;
+}
+
 /* Force widget labels to be light cool grey */
-[data-testid="stWidgetLabel"] p, label, .stWidgetLabel {
+[data-testid="stWidgetLabel"] p, 
+label, 
+.stWidgetLabel,
+[data-testid="stWidgetLabel"] * {
     color: #94a3b8 !important;
     font-weight: 500 !important;
+}
+
+/* Make sure text in glass cards has perfect contrast and readability */
+.glass-card p, 
+.glass-card li, 
+.glass-card span, 
+.glass-card ul, 
+.glass-card ol,
+.glass-card div {
+    color: #e2e8f0 !important;
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
 }
 
 /* Style Streamlit Alerts (st.info, st.success, etc.) */
@@ -300,8 +326,8 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Style Form Controls to match Dark Theme */
 .stTextInput input, .stSelectbox div[data-baseweb="select"], .stNumberInput input, .stTextArea textarea {
-    background-color: rgba(15, 23, 42, 0.6) !important;
-    color: #e2e8f0 !important;
+    background-color: rgba(15, 23, 42, 0.65) !important;
+    color: #ffffff !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
     border-radius: 10px !important;
 }

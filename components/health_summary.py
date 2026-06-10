@@ -40,7 +40,7 @@ def render_health_summary():
     with col1:
         st.html(textwrap.dedent(f"""
             <div class="metric-card metric-card-total">
-                <div class="metric-value" style="background: linear-gradient(135deg, #fb923c 0%, #f97316 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">{total_pets}</div>
+                <div class="metric-value" style="color: #fb923c;">{total_pets}</div>
                 <div class="metric-label">🐾 Total Pets</div>
             </div>
         """))
@@ -48,7 +48,7 @@ def render_health_summary():
     with col2:
         st.html(textwrap.dedent(f"""
             <div class="metric-card metric-card-overdue">
-                <div class="metric-value" style="background: linear-gradient(135deg, #f87171 0%, #ef4444 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">{overdue_count}</div>
+                <div class="metric-value" style="color: #ef4444;">{overdue_count}</div>
                 <div class="metric-label">🚨 Overdue Vaccines</div>
             </div>
         """))
@@ -56,7 +56,7 @@ def render_health_summary():
     with col3:
         st.html(textwrap.dedent(f"""
             <div class="metric-card metric-card-due">
-                <div class="metric-value" style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">{due_soon_count}</div>
+                <div class="metric-value" style="color: #f59e0b;">{due_soon_count}</div>
                 <div class="metric-label">⏳ Due in 7 Days</div>
             </div>
         """))

@@ -1,0 +1,11 @@
+# Python Bytecode caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local Database
+database/pets.db
+
+# OS Files
+.DS_Store
+Thumbs.db
